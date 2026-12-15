@@ -15,14 +15,21 @@
 ## Установка и запуск
 
 ```powershell
+git clone https://github.com/aaubakirov213-byte/telegram-chat-bot.git
+cd telegram-chat-bot
 python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Открой `.env` и вставь токен от [@BotFather](https://t.me/BotFather) в строку
+`BOT_TOKEN=`. Остальные настройки можно оставить как есть: ИИ по умолчанию
+работает без ключа.
+
+```powershell
 python bot.py
 ```
 
 Остановить бота — `Ctrl+C`.
-
-Токен уже прописан в `.env`. Если нужен свой — получи у
-[@BotFather](https://t.me/BotFather) и замени `BOT_TOKEN`.
 
 ## Сайт с чатом
 
@@ -33,6 +40,8 @@ python bot.py
 2. Открой <http://127.0.0.1:8080/> — это регистрация, после неё откроется
    `main.html`.
 3. Нажми круглую кнопку чата справа внизу.
+
+![Чат-виджет на сайте Vibe Fest](docs/chat-widget.jpg)
 
 Чат работает и при открытии HTML-файлов напрямую (`file://`): виджет
 обратится к `http://127.0.0.1:8080`. Но бот всё равно должен быть запущен.
@@ -127,5 +136,6 @@ AI_MODEL=openrouter/free
 
 - `bot.py` — весь код бота и веб-сервера
 - `site/` — сайт Vibe Fest с чат-виджетом (`chat-widget.css`, `chat-widget.js`)
+- `docs/chat-widget.jpg` — как выглядит чат на сайте
 - `.env` — токен и настройки ИИ (не публикуй этот файл)
 - `requirements.txt` — зависимости

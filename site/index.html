@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация — Welcome back</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat-widget.css">
+</head>
+<body>
+    <main class="auth-card">
+        <section class="form-panel">
+            <div class="form-content">
+                <span class="eyebrow">Начните бесплатно</span>
+                <h1>Создайте аккаунт</h1>
+                <p class="subtitle">Заполните форму, чтобы начать работу</p>
+
+                <form id="registration-form">
+                    <label for="name">Ваше имя</label>
+                    <input id="name" type="text" placeholder="Введите имя" minlength="30" maxlength="40" autocomplete="name" required>
+
+                    <label for="email">Электронная почта</label>
+                    <input id="email" type="email" placeholder="Введите почту" maxlength="254" autocomplete="email" aria-describedby="email-error" required>
+                    <span id="email-error" class="form-error" aria-live="polite"></span>
+
+                    <label for="password">Пароль</label>
+                    <div class="password-field">
+                        <input id="password" type="password" placeholder="Введите пароль" minlength="8" maxlength="20" autocomplete="new-password" aria-describedby="password-error" required>
+                        <button class="password-toggle" type="button" aria-label="Показать пароль" aria-controls="password" aria-pressed="false">
+                            Показать
+                        </button>
+                    </div>
+                    <span id="password-error" class="form-error" aria-live="polite"></span>
+
+                    <label for="password-confirm">Повторите пароль</label>
+                    <div class="password-field">
+                        <input id="password-confirm" type="password" placeholder="Повторите пароль" minlength="8" maxlength="20" aria-describedby="password-confirm-error" required>
+                        <button class="password-toggle" type="button" aria-label="Показать пароль" aria-controls="password-confirm" aria-pressed="false">
+                            Показать
+                        </button>
+                    </div>
+                    <span id="password-confirm-error" class="form-error" aria-live="polite"></span>
+
+                    <button type="submit">Зарегистрироваться</button>
+                    <p class="form-status" aria-live="polite"></p>
+                </form>
+
+                <div class="login">
+                    Уже есть аккаунт? <a href="login.html">Войти</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="welcome-panel" aria-label="Добро пожаловать">
+            <div class="decor decor-one"></div>
+            <div class="decor decor-two"></div>
+            <div class="welcome-content">
+                <span class="welcome-label">С возвращением</span>
+                <h2>Welcome back</h2>
+                <p>Рады видеть вас снова. Войдите в аккаунт и продолжите с того места, где остановились.</p>
+                <a class="welcome-link" href="login.html">У меня уже есть аккаунт <span>→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const emailInput = document.getElementById("email");
+        const emailError = document.getElementById("email-error");
+        const registrationForm = document.getElementById("registration-form");
+        const formStatus = registrationForm.querySelector(".form-status");
+        const passwordInput = document.getElementById("password");
+        const passwordConfirmInput = document.getElementById("password-confirm");
+        const passwordError = document.getElementById("password-error");
+        const passwordConfirmError = document.getElementById("password-confirm-error");
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const emailDomainPattern = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+        const registeredEmailsKey = "registeredEmails";
+
+        function getRegisteredEmails() {
+            try {
+                const storedEmails = JSON.parse(localStorage.getItem(registeredEmailsKey) || "[]");
+                return Array.isArray(storedEmails) ? storedEmails : [];
+            } catch (error) {
+                console.error("Не удалось прочитать сохранённые почты:", error);
+                throw new Error("Не удалось прочитать сохранённые почты");
+            }
+        }
+
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const hasValidFormat = emailPattern.test(email);
+            const [emailLocalPart = "", emailDomain = ""] = email.split("@");
+            const hasValidLocalPartLength = emailLocalPart.length <= 64;
+            const hasValidDomain = emailDomainPattern.test(emailDomain);
+            let isAlreadyRegistered = false;
+
+            if (hasValidFormat) {
+                try {
+                    isAlreadyRegistered = getRegisteredEmails().includes(email.toLowerCase());
+                } catch (error) {
+                    emailInput.setCustomValidity("Не удалось проверить почту");
+                    emailError.textContent = emailInput.validationMessage;
+                    emailInput.setAttribute("aria-invalid", "true");
+                    return false;
+                }
+            }
+
+            const isValid = hasValidFormat && hasValidLocalPartLength && hasValidDomain && !isAlreadyRegistered;
+
+            emailInput.setCustomValidity(
+                !hasValidFormat
+                    ? "Введите корректную почту, например name@example.com"
+                    : !hasValidLocalPartLength
+                        ? "До @ можно использовать не более 64 символов"
+                    : !hasValidDomain
+                        ? "В домене почты недопустимы специальные символы"
+                    : isAlreadyRegistered
+                        ? "Эта почта уже зарегистрирована"
+                        : ""
+            );
+            emailError.textContent = isValid ? "" : emailInput.validationMessage;
+            emailInput.setAttribute("aria-invalid", String(!isValid && email.length > 0));
+
+            return isValid;
+        }
+
+        emailInput.addEventListener("input", validateEmail);
+        emailInput.addEventListener("blur", validateEmail);
+
+        function validatePassword() {
+            const password = passwordInput.value;
+            const isLongEnough = password.length >= 8;
+            const isShortEnough = password.length <= 20;
+            const hasUppercase = /[A-ZА-ЯЁ]/.test(password);
+            const hasLowercase = /[a-zа-яё]/.test(password);
+            const hasDigit = /\d/.test(password);
+            const hasSpecialCharacter = /[^A-Za-zА-ЯЁа-яё0-9\s]/.test(password);
+            const isValid = isLongEnough && isShortEnough && hasUppercase && hasLowercase && hasDigit && hasSpecialCharacter;
+
+            passwordInput.setCustomValidity(
+                isValid
+                    ? ""
+                    : "Пароль: 8–20 символов, заглавная и строчная буквы, цифра и спецсимвол"
+            );
+            passwordError.textContent = password.length > 0 && !isValid
+                ? passwordInput.validationMessage
+                : "";
+            passwordInput.setAttribute("aria-invalid", String(password.length > 0 && !isValid));
+
+            return isValid;
+        }
+
+        passwordInput.addEventListener("input", () => {
+            validatePassword();
+            validatePasswordConfirmation();
+        });
+
+        function validatePasswordConfirmation() {
+            const isMatch = passwordConfirmInput.value === passwordInput.value;
+            const shouldShowError = passwordConfirmInput.value.length > 0 && !isMatch;
+
+            passwordConfirmInput.setCustomValidity(shouldShowError ? "Пароли не совпадают" : "");
+            passwordConfirmError.textContent = shouldShowError ? "Пароли не совпадают" : "";
+            passwordConfirmInput.setAttribute("aria-invalid", String(shouldShowError));
+        }
+
+        passwordConfirmInput.addEventListener("input", validatePasswordConfirmation);
+
+        registrationForm.addEventListener("submit", (event) => {
+            validateEmail();
+            validatePassword();
+            validatePasswordConfirmation();
+
+            if (!registrationForm.checkValidity()) {
+                event.preventDefault();
+                registrationForm.reportValidity();
+                return;
+            }
+
+            event.preventDefault();
+
+            try {
+                const registeredEmails = getRegisteredEmails();
+                registeredEmails.push(emailInput.value.trim().toLowerCase());
+                localStorage.setItem(registeredEmailsKey, JSON.stringify(registeredEmails));
+                formStatus.textContent = "Регистрация завершена";
+                registrationForm.reset();
+                passwordError.textContent = "";
+                passwordConfirmError.textContent = "";
+                emailError.textContent = "";
+                window.location.href = "main.html";
+            } catch (error) {
+                console.error("Не удалось сохранить регистрацию:", error);
+                formStatus.textContent = "Не удалось сохранить регистрацию";
+            }
+        });
+
+        document.querySelectorAll(".password-toggle").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.getAttribute("aria-controls"));
+                const isVisible = input.type === "text";
+
+                input.type = isVisible ? "password" : "text";
+                button.textContent = isVisible ? "Показать" : "Скрыть";
+                button.setAttribute("aria-label", isVisible ? "Показать пароль" : "Скрыть пароль");
+                button.setAttribute("aria-pressed", String(!isVisible));
+            });
+        });
+    </script>
+    <script src="chat-widget.js" defer></script>
+</body>
+</html>

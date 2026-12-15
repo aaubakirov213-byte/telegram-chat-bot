@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — Welcome back</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat-widget.css">
+</head>
+<body>
+    <main class="auth-card">
+        <section class="form-panel">
+            <div class="form-content">
+                <span class="eyebrow">С возвращением</span>
+                <h1>Войдите в аккаунт</h1>
+                <p class="subtitle">Введите почту и пароль, чтобы продолжить</p>
+
+                <form id="login-form">
+                    <label for="email">Электронная почта</label>
+                    <input id="email" type="email" placeholder="Введите почту" maxlength="254" autocomplete="email" aria-describedby="email-error" required>
+                    <span id="email-error" class="form-error" aria-live="polite"></span>
+
+                    <label for="password">Пароль</label>
+                    <div class="password-field">
+                        <input id="password" type="password" placeholder="Введите пароль" minlength="8" maxlength="20" autocomplete="current-password" required>
+                        <button class="password-toggle" type="button" aria-label="Показать пароль" aria-controls="password" aria-pressed="false">
+                            Показать
+                        </button>
+                    </div>
+
+                    <button type="submit">Войти</button>
+                    <p class="form-status" aria-live="polite"></p>
+                </form>
+
+                <div class="login">
+                    Нет аккаунта? <a href="Untitled-1.html">Зарегистрироваться</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="welcome-panel" aria-label="Добро пожаловать">
+            <div class="decor decor-one"></div>
+            <div class="decor decor-two"></div>
+            <div class="welcome-content">
+                <span class="welcome-label">Добро пожаловать</span>
+                <h2>Welcome back</h2>
+                <p>Рады видеть вас снова. Войдите в аккаунт и продолжите с того места, где остановились.</p>
+                <a class="welcome-link" href="Untitled-1.html">Создать аккаунт <span>→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const emailInput = document.getElementById("email");
+        const emailError = document.getElementById("email-error");
+        const loginForm = document.getElementById("login-form");
+        const formStatus = loginForm.querySelector(".form-status");
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const emailDomainPattern = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+        const registeredEmailsKey = "registeredEmails";
+
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const hasValidFormat = emailPattern.test(email);
+            const [emailLocalPart = "", emailDomain = ""] = email.split("@");
+            const hasValidLocalPartLength = emailLocalPart.length <= 64;
+            const hasValidDomain = emailDomainPattern.test(emailDomain);
+            let registeredEmails = [];
+
+            if (hasValidFormat) {
+                try {
+                    const storedEmails = JSON.parse(localStorage.getItem(registeredEmailsKey) || "[]");
+                    registeredEmails = Array.isArray(storedEmails) ? storedEmails : [];
+                } catch (error) {
+                    console.error("Не удалось проверить почту:", error);
+                    emailInput.setCustomValidity("Не удалось проверить почту");
+                    emailError.textContent = emailInput.validationMessage;
+                    emailInput.setAttribute("aria-invalid", "true");
+                    return false;
+                }
+            }
+
+            const isRegistered = registeredEmails.includes(email.toLowerCase());
+            const isValid = hasValidFormat && hasValidLocalPartLength && hasValidDomain && isRegistered;
+
+            emailInput.setCustomValidity(
+                !hasValidFormat
+                    ? "Введите корректную почту, например name@example.com"
+                    : !hasValidLocalPartLength
+                        ? "До @ можно использовать не более 64 символов"
+                    : !hasValidDomain
+                        ? "В домене почты недопустимы специальные символы"
+                    : !isRegistered
+                        ? "Такой почты нет"
+                        : ""
+            );
+            emailError.textContent = isValid ? "" : emailInput.validationMessage;
+            emailInput.setAttribute("aria-invalid", String(!isValid && email.length > 0));
+
+            return isValid;
+        }
+
+        emailInput.addEventListener("input", validateEmail);
+        emailInput.addEventListener("blur", validateEmail);
+
+        loginForm.addEventListener("submit", (event) => {
+            validateEmail();
+
+            if (!loginForm.checkValidity()) {
+                event.preventDefault();
+                loginForm.reportValidity();
+                return;
+            }
+
+            event.preventDefault();
+            formStatus.textContent = "Вход выполнен";
+            window.location.href = "main.html";
+        });
+
+        document.querySelectorAll(".password-toggle").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.getAttribute("aria-controls"));
+                const isVisible = input.type === "text";
+
+                input.type = isVisible ? "password" : "text";
+                button.textContent = isVisible ? "Показать" : "Скрыть";
+                button.setAttribute("aria-label", isVisible ? "Показать пароль" : "Скрыть пароль");
+                button.setAttribute("aria-pressed", String(!isVisible));
+            });
+        });
+    </script>
+    <script src="chat-widget.js" defer></script>
+</body>
+</html>

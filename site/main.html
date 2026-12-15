@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vibe Fest — трехдневный музыкальный фестиваль под открытым небом.">
+    <title>Vibe Fest — Музыкальный фестиваль</title>
+    <link rel="stylesheet" href="festival.css">
+    <link rel="stylesheet" href="chat-widget.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="#home" aria-label="Vibe Fest, на главную">
+            <span>VIBE</span>
+            <strong>FEST</strong>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
+        <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+            <a href="#lineup">Артисты</a>
+            <a href="#schedule">Расписание</a>
+            <a href="#about">О фестивале</a>
+            <a href="#tickets">Билеты</a>
+        </nav>
+        <a class="header-ticket" href="#tickets">Купить билет</a>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-orb hero-orb-one"></div>
+            <div class="hero-orb hero-orb-two"></div>
+            <div class="hero-content">
+                <p class="eyebrow">18–20 июля · Москва</p>
+                <h1>Три дня.<br><span>Одна энергия.</span></h1>
+                <p class="hero-text">Музыка, которую хочется слышать снова. Танцы, которые не хочется прекращать.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#tickets">Выбрать билет</a>
+                    <a class="button button-ghost" href="#lineup">Смотреть лайнап</a>
+                </div>
+            </div>
+            <div class="countdown" aria-label="До начала фестиваля">
+                <div><strong id="days">00</strong><span>дней</span></div>
+                <div><strong id="hours">00</strong><span>часов</span></div>
+                <div><strong id="minutes">00</strong><span>минут</span></div>
+                <div><strong id="seconds">00</strong><span>секунд</span></div>
+            </div>
+        </section>
+
+        <section id="lineup" class="section lineup-section">
+            <div class="section-heading">
+                <p class="eyebrow">Главная сцена</p>
+                <h2>Лайнап фестиваля</h2>
+                <p>Звезды новой сцены и легенды, которые знают, как зажечь тысячи людей.</p>
+            </div>
+            <div class="artist-grid">
+                <article class="artist-card artist-card-large">
+                    <div class="artist-art artist-one"><span>01</span></div>
+                    <div class="artist-info">
+                        <p>18 июля · 22:30</p>
+                        <h3>NEON<br>WAVE</h3>
+                        <span>Electronic / Synth-pop</span>
+                    </div>
+                </article>
+                <article class="artist-card">
+                    <div class="artist-art artist-two"><span>02</span></div>
+                    <div class="artist-info">
+                        <p>19 июля · 21:00</p>
+                        <h3>LOUNA</h3>
+                        <span>Alternative / Rock</span>
+                    </div>
+                </article>
+                <article class="artist-card">
+                    <div class="artist-art artist-three"><span>03</span></div>
+                    <div class="artist-info">
+                        <p>20 июля · 20:15</p>
+                        <h3>POLARIS</h3>
+                        <span>Indie / Pop</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="schedule" class="section schedule-section">
+            <div class="section-heading">
+                <p class="eyebrow">Не пропустите</p>
+                <h2>Расписание</h2>
+            </div>
+            <div class="day-tabs" role="tablist" aria-label="Дни фестиваля">
+                <button class="day-tab active" type="button" role="tab" aria-selected="true" data-day="0">18 июля</button>
+                <button class="day-tab" type="button" role="tab" aria-selected="false" data-day="1">19 июля</button>
+                <button class="day-tab" type="button" role="tab" aria-selected="false" data-day="2">20 июля</button>
+            </div>
+            <div class="schedule-list" aria-live="polite"></div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-copy">
+                <p class="eyebrow">Больше, чем музыка</p>
+                <h2>Пространство для<br>новых впечатлений</h2>
+                <p>Vibe Fest объединяет музыку, искусство и городскую культуру. Встречайте любимых артистов, открывайте новых и проводите лето вместе с нами.</p>
+                <div class="about-stats">
+                    <div><strong>40+</strong><span>артистов</span></div>
+                    <div><strong>3</strong><span>сцены</span></div>
+                    <div><strong>15k</strong><span>гостей</span></div>
+                </div>
+            </div>
+            <div class="about-visual" aria-hidden="true">
+                <div class="vinyl">
+                    <div class="vinyl-label">VIBE<br>FEST</div>
+                </div>
+                <span class="sound-wave">//////</span>
+            </div>
+        </section>
+
+        <section id="tickets" class="section tickets-section">
+            <div class="section-heading">
+                <p class="eyebrow">Выберите свой формат</p>
+                <h2>Билеты</h2>
+            </div>
+            <div class="ticket-grid">
+                <article class="ticket-card">
+                    <p class="ticket-type">Однодневный</p>
+                    <h3>DAY PASS</h3>
+                    <p>Доступ на один выбранный день фестиваля.</p>
+                    <strong>18 500 ₸</strong>
+                    <button type="button" data-ticket="Day Pass">Выбрать</button>
+                </article>
+                <article class="ticket-card featured">
+                    <span class="popular">Популярный</span>
+                    <p class="ticket-type">Все три дня</p>
+                    <h3>FULL PASS</h3>
+                    <p>Полный доступ ко всем сценам и артистам.</p>
+                    <strong>47 000 ₸</strong>
+                    <button type="button" data-ticket="Full Pass">Выбрать</button>
+                </article>
+                <article class="ticket-card">
+                    <p class="ticket-type">VIP-зона</p>
+                    <h3>VIP PASS</h3>
+                    <p>Отдельная зона, лаунж и быстрый вход.</p>
+                    <strong>76 500 ₸</strong>
+                    <button type="button" data-ticket="VIP Pass">Выбрать</button>
+                </article>
+            </div>
+            <p class="ticket-message" aria-live="polite"></p>
+        </section>
+
+        <dialog class="ticket-dialog" aria-labelledby="ticket-dialog-title">
+            <button class="dialog-close" type="button" aria-label="Закрыть окно">×</button>
+            <div class="checkout-view">
+                <p class="eyebrow">Оформление билета</p>
+                <h2 id="ticket-dialog-title">Оплата</h2>
+                <p class="checkout-summary">Выбранный билет: <strong class="selected-ticket-type"></strong> · <strong class="selected-ticket-price"></strong></p>
+                <form id="payment-form">
+                    <fieldset class="seat-selector">
+                        <legend>Выберите место</legend>
+                        <div class="stage">СЦЕНА</div>
+                        <div class="seat-map" aria-label="Схема мест"></div>
+                        <div class="seat-legend">
+                            <span><i class="seat-example available"></i>Свободно</span>
+                            <span><i class="seat-example selected"></i>Выбрано</span>
+                            <span><i class="seat-example occupied"></i>Занято</span>
+                        </div>
+                        <p class="selected-seat">Место не выбрано</p>
+                    </fieldset>
+
+                    <label for="card-holder">Имя владельца карты</label>
+                    <input id="card-holder" name="cardHolder" type="text" minlength="2" maxlength="50" autocomplete="cc-name" placeholder="IVAN IVANOV" required>
+
+                    <label for="card-number">Номер карты</label>
+                    <input id="card-number" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" required>
+
+                    <div class="payment-row">
+                        <div>
+                            <label for="card-expiry">Срок действия</label>
+                            <input id="card-expiry" name="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" required>
+                        </div>
+                        <div>
+                            <label for="card-cvc">CVC</label>
+                            <input id="card-cvc" name="cardCvc" type="password" inputmode="numeric" autocomplete="cc-csc" minlength="3" maxlength="4" placeholder="123" required>
+                        </div>
+                    </div>
+
+                    <label for="buyer-email">Электронная почта</label>
+                    <input id="buyer-email" name="buyerEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" required>
+
+                    <p class="payment-error" aria-live="polite"></p>
+                    <button class="pay-button" type="submit">Оплатить</button>
+                    <p class="payment-note">Демонстрационная форма: данные карты не отправляются и не сохраняются.</p>
+                </form>
+            </div>
+
+            <div class="ticket-success" hidden>
+                <p class="eyebrow">Билет оформлен</p>
+                <h2>Добро пожаловать на Vibe Fest</h2>
+                <div class="ticket-details">
+                    <div>
+                        <p>Тип билета</p>
+                        <strong class="purchased-ticket-type"></strong>
+                        <p>Электронный номер</p>
+                        <strong class="ticket-number"></strong>
+                        <p>Дата</p>
+                        <strong>18–20 июля 2027</strong>
+                        <p>Место</p>
+                        <strong class="purchased-seat"></strong>
+                    </div>
+                    <div class="qr-wrap">
+                        <canvas class="ticket-qr" width="290" height="290" aria-label="QR-код билета"></canvas>
+                        <span>Отсканируйте при входе</span>
+                    </div>
+                </div>
+                <button class="download-ticket" type="button">Скачать данные билета</button>
+            </div>
+        </dialog>
+
+        <section class="newsletter">
+            <div>
+                <p class="eyebrow">Будьте в курсе</p>
+                <h2>Первым узнавайте о лайнапе и билетах</h2>
+            </div>
+            <form id="newsletter-form">
+                <label class="sr-only" for="newsletter-email">Электронная почта</label>
+                <input id="newsletter-email" type="email" placeholder="Ваш e-mail" maxlength="254" required>
+                <button type="submit">Подписаться</button>
+            </form>
+            <p class="newsletter-message" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>
+        <a class="logo" href="#home"><span>VIBE</span><strong>FEST</strong></a>
+        <p>Музыка объединяет. Мы просто создаём пространство.</p>
+        <p>© 2026 Vibe Fest</p>
+    </footer>
+
+    <script src="festival.js"></script>
+    <script src="chat-widget.js" defer></script>
+</body>
+</html>
